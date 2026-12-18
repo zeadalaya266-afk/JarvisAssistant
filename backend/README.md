@@ -1,19 +1,11 @@
-# JARVIS Windows Core (starter)
+# JARVIS Windows Core + Studio UI
 
-This backend is the first Windows-side foundation for JARVIS. It keeps provider
-keys on the PC and exposes a small authenticated chat API for the Android app
-to use in a later integration step.
+Responsive browser dashboard for desktop and mobile, served by the local FastAPI
+backend. It includes navigation, health status, authenticated Qwen/Gemini chat,
+a lightweight browser code draft editor, project workspace placeholders, and a
+small Canvas game preview.
 
-## Requirements
-
-- Windows 10/11
-- Python 3.11 or newer
-- Ollama for the local Qwen model
-- Internet access only when using Gemini
-
-## Setup (PowerShell)
-
-From the repository root:
+## Setup (Windows PowerShell)
 
 ```powershell
 cd backend
@@ -24,51 +16,32 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `.env` locally. Add your Gemini key to `GEMINI_API_KEY` and replace
-`JARVIS_API_TOKEN` with a long random secret. Do not commit `.env`.
+Edit `.env` locally: set `GEMINI_API_KEY` and a long random
+`JARVIS_API_TOKEN`. Never commit `.env`.
 
-Install Ollama from https://ollama.com/download/windows, then run:
+Install Ollama from https://ollama.com/download/windows and run:
 
 ```powershell
 ollama pull qwen2.5-coder:1.5b-instruct
-ollama run qwen2.5-coder:1.5b-instruct
 ```
 
-In another PowerShell window, start the API:
+Start the dashboard and API:
 
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Check liveness at http://127.0.0.1:8000/health. The interactive API docs are
-at http://127.0.0.1:8000/docs.
+Open http://127.0.0.1:8000. Open Settings, enter `JARVIS_API_TOKEN`, then
+use the Assistant view.
 
-## Chat request
+## Scope and security
 
-```powershell
-$headers = @{ Authorization = "Bearer YOUR_JARVIS_API_TOKEN" }
-$body = @{ message = "اكتب مثال Python بسيط"; mode = "auto" } | ConvertTo-Json
-Invoke-RestMethod -Uri http://127.0.0.1:8000/api/chat -Method Post -Headers $headers -ContentType "application/json" -Body $body
-```
-
-Modes:
-- `auto`: local Qwen for ordinary prompts; Gemini for likely development or
-  long-context tasks when a Gemini key is configured.
-- `local`: force Qwen.
-- `gemini`: force Gemini; returns a clear error if it is not configured.
-
-## Network safety
-
-The server binds to `127.0.0.1` by default and is therefore reachable only from
-the Windows PC. Keep it that way for the first local test. Phone access over
-Tailscale will be enabled in a later step, with a Windows Firewall rule and
-the bearer token in place. Do not expose this API directly to the public
-internet.
-
-## Current scope
-
-This starter provides provider routing and chat only. GitHub tools, project
-workspace access, controlled code execution, Android-to-PC transport, and
-approval-based file changes are intentionally separate next steps.
+- API binds to 127.0.0.1 by default; do not expose it to the public internet.
+- Gemini credentials remain in the Windows `.env`; browser code never receives
+  the Gemini API key.
+- The code editor is a browser draft, not yet a disk-backed editor or VS Code
+  extension.
+- The mini-game runs in a browser canvas; it is not an arbitrary-code sandbox.
+- GitHub browsing, local project file access, VS Code extension, Android-native
+  integration, voice wake word / speaker verification, and Tailscale access
+  are future integration steps and are not represented as connected yet.
