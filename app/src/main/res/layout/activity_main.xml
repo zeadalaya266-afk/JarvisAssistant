@@ -4,55 +4,66 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#0F1115">
-
-    <!-- شريط علوي -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="68dp"
         android:background="#1A1D24"
         android:gravity="center_vertical"
-        android:padding="16dp">
-        <TextView
-            android:layout_width="wrap_content"
+        android:paddingHorizontal="18dp">
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Nexus AI"
-            android:textColor="#4A90E2"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JARVIS"
+                android:textColor="#4A90E2"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="مساعدك الذكي"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="⚙ الإعدادات"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#29384B" />
     </LinearLayout>
-
-    <!-- منطقة المحادثة -->
     <ScrollView
         android:id="@+id/chatScroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp">
+        android:padding="14dp">
         <LinearLayout
             android:id="@+id/chatContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
     </ScrollView>
-
-    <!-- شريط الإدخال -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#1A1D24"
-        android:padding="8dp"
+        android:padding="9dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
-
         <ImageButton
             android:id="@+id/btnMic"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:background="@drawable/ic_launcher_foreground"
-            android:backgroundTint="#D32F2F"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:backgroundTint="#B83245"
             android:src="@android:drawable/ic_btn_speak_now"
+            android:contentDescription="التحدث"
             android:tint="#FFFFFF" />
-
         <EditText
             android:id="@+id/etMessage"
             android:layout_width="0dp"
@@ -63,14 +74,14 @@
             android:textColor="#E2E8F0"
             android:textColorHint="#94A3B8"
             android:background="#252A34"
-            android:padding="12dp" />
-
+            android:padding="12dp"
+            android:maxLines="4" />
         <Button
             android:id="@+id/btnSend"
             android:layout_width="wrap_content"
-            android:layout_height="50dp"
+            android:layout_height="48dp"
             android:text="إرسال"
-            android:backgroundTint="#4A90E2"
+            android:backgroundTint="#2876C7"
             android:textColor="#FFFFFF" />
     </LinearLayout>
 </LinearLayout>
