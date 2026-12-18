@@ -8,6 +8,8 @@ from typing import Literal
 import httpx
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from starlette.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
@@ -16,6 +18,8 @@ from .router import choose_provider
 load_dotenv()
 
 APP_NAME = "JARVIS Windows Core"
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:1.5b-instruct")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
@@ -23,7 +27,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 API_TOKEN = os.getenv("JARVIS_API_TOKEN", "")
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT_SECONDS", "90"))
 
-app = FastAPI(title=APP_NAME, version="0.1.0")
+app = FastAPI(title=APP_NAME, version="0.2.0")
+app.mount("/assets", StaticFiles(directory=STATIC_DIR), name="assets")
 bearer = HTTPBearer(auto_error=False)
 
 
@@ -50,6 +55,11 @@ async def require_token(
         credentials.credentials, API_TOKEN
     ):
         raise HTTPException(status_code=401, detail="Invalid or missing API token.")
+
+
+@app.get("/", include_in_schema=False)
+async def dashboard() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/health")
