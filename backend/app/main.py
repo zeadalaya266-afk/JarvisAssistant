@@ -6,11 +6,14 @@ import secrets
 from typing import Literal
 
 import httpx
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
 from .router import choose_provider
+
+load_dotenv()
 
 APP_NAME = "JARVIS Windows Core"
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
